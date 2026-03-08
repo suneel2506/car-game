@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sunil Car Game</title>
+
+<style>
+body{
+margin:0;
+background:black;
+overflow:hidden;
+font-family:Arial;
+color:white;
+text-align:center;
+}
+
+canvas{
+background:#333;
+display:block;
+margin:auto;
+border:4px solid white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>🚗 Sunil Racing Game</h2>
+<p>Use ← → Arrow Keys to Move</p>
+
+<canvas id="game" width="400" height="600"></canvas>
+
+<script>
+
+const canvas = document.getElementById("game")
+const ctx = canvas.getContext("2d")
+
+let carX = 175
+let enemyX = Math.random()*350
+let enemyY = -100
+let score = 0
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="ArrowLeft" && carX>0) carX-=30
+if(e.key==="ArrowRight" && carX<350) carX+=30
+
+})
+
+function drawCar(x,y,color){
+
+ctx.fillStyle=color
+ctx.fillRect(x,y,50,100)
+
+}
+
+function game(){
+
+ctx.clearRect(0,0,400,600)
+
+drawCar(carX,480,"lime")
+
+enemyY+=6
+drawCar(enemyX,enemyY,"red")
+
+if(enemyY>600){
+
+enemyY=-100
+enemyX=Math.random()*350
+score++
+
+}
+
+if(
+carX < enemyX + 50 &&
+carX + 50 > enemyX &&
+480 < enemyY + 100 &&
+480 + 100 > enemyY
+){
+
+alert("Game Over! Score: "+score)
+location.reload()
+
+}
+
+ctx.fillStyle="white"
+ctx.font="20px Arial"
+ctx.fillText("Score: "+score,10,30)
+
+requestAnimationFrame(game)
+
+}
+
+game()
+
+</script>
+
+</body>
+</html>
